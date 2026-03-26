@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Credit Account Application — Gardenmakers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest:   #152a1e;
+  --pine:     #1e4230;
+  --moss:     #2e6644;
+  --fern:     #4a8c5c;
+  --sage:     #a8c5b0;
+  --mist:     #e8f0ea;
+  --gold:     #c8a24a;
+  --gold-lt:  #f0e0a8;
+  --cream:    #f7f4ee;
+  --chalk:    #fdfcf9;
+  --ink:      #141210;
+  --stone:    #6b6760;
+  --pebble:   #cac8c2;
+  --error:    #b83232;
+  --r: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--chalk);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ═══ TOPBAR ═══ */
+.topbar {
+  background: var(--forest);
+  padding: 10px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.topbar-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.topbar-logo .name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.topbar-logo .sub {
+  font-size: 0.62rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.topbar-cta {
+  background: var(--gold);
+  color: var(--forest);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.topbar-cta:hover { background: #b8922e; }
+
+/* ═══ HERO ═══ */
+.hero {
+  background: var(--pine);
+  position: relative;
+  overflow: hidden;
+  padding: 90px 48px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  min-height: 500px;
+}
+
+/* Organic leaf shapes */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 110% 50%, rgba(74,140,92,0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at -10% 80%, rgba(200,162,74,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Decorative botanical lines */
+.hero-deco {
+  position: absolute;
+  right: -40px; top: -60px;
+  width: 520px; height: 520px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,162,74,0.15);
+  border: 1px solid rgba(200,162,74,0.35);
+  border-radius: 30px;
+  padding: 5px 14px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+  width: fit-content;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin-bottom: 18px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.72);
+  max-width: 420px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--forest);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 14px 32px;
+  border-radius: 40px;
+  text-decoration: none;
+  transition: all 0.22s;
+  animation: fadeUp 0.7s 0.3s ease both;
+  border: 2px solid var(--gold);
+}
+.hero-btn:hover {
+  background: transparent;
+  color: var(--gold);
+}
+.hero-btn .arrow { transition: transform 0.2s; }
+.hero-btn:hover .arrow { transform: translateY(3px); }
+
+/* Hero right — stats card */
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 36px 32px;
+  backdrop-filter: blur(6px);
+  animation: fadeUp 0.8s 0.25s ease both;
+}
+.hero-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.hero-card hr {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin: 20px 0;
+}
+
+.hero-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hero-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.7);
+}
+.hero-checklist li::before {
+  content: '✓';
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(74,140,92,0.3);
+  border: 1px solid var(--fern);
+  color: var(--sage);
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ═══ TRUST BAR ═══ */
+.trust-bar {
+  background: var(--forest);
+  padding: 18px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.trust-item span.icon {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* ═══ HOW IT WORKS ═══ */
+.section {
+  padding: 80px 48px;
+}
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 10px;
+}
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.section-sub {
+  font-size: 0.93rem;
+  font-weight: 300;
+  color: var(--stone);
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 52px;
+}
+.step-card {
+  background: var(--chalk);
+  border: 1px solid var(--pebble);
+  padding: 32px 28px;
+  position: relative;
+  transition: box-shadow 0.22s, transform 0.22s;
+}
+.step-card:first-child { border-radius: var(--r) 0 0 var(--r); }
+.step-card:last-child { border-radius: 0 var(--r) var(--r) 0; }
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  z-index: 1;
+}
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: var(--mist);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.step-icon {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+.step-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.step-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--stone);
+  line-height: 1.65;
+}
+.step-connector {
+  position: absolute;
+  right: -18px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 1.2rem;
+  z-index: 2;
+}
+.step-card:last-child .step-connector { display: none; }
+
+/* ═══ INFO BAND ═══ */
+.info-band {
+  background: var(--mist);
+  padding: 64px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+  border-top: 1px solid var(--pebble);
+  border-bottom: 1px solid var(--pebble);
+}
+.info-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--sage);
+  display: inline-block;
+}
+.info-item p {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--stone);
+  line-height: 1.7;
+}
+.info-item ul {
+  padding-left: 16px;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--stone);
+  line-height: 2;
+}
+
+/* ═══ FORM SECTION ═══ */
+.form-wrapper {
+  background: linear-gradient(170deg, var(--forest) 0%, var(--pine) 50%, #1a3a28 100%);
+  padding: 80px 0 100px;
+  position: relative;
+  overflow: hidden;
+}
+.form-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 30%, rgba(74,140,92,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.form-intro {
+  max-width: 680px;
+  margin: 0 auto 48px;
+  text-align: center;
+  padding: 0 24px;
+}
+.form-intro .section-label { color: var(--gold); }
+.form-intro .section-heading { color: #fff; }
+.form-intro .section-sub { color: rgba(255,255,255,0.6); margin: 0 auto; }
+
+.form-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── embedded form styles (scoped) ── */
+.app-form {
+  --green-dark: var(--forest);
+  --green-mid: var(--moss);
+  --green-light: var(--fern);
+  --green-pale: var(--mist);
+  --gold: #c8a24a;
+  --gold-light: #f0e0a8;
+  --cream: #f7f4ee;
+  --white: #ffffff;
+  --gray-100: #f4f4f0;
+  --gray-300: #d0cfc8;
+  --gray-500: #8a8880;
+  --gray-700: #4a4945;
+  --text: #141210;
+  --error: #b83232;
+  --radius: 8px;
+}
+
+.progress-wrap {
+  background: var(--pine);
+  border-radius: 12px 12px 0 0;
+  padding: 0 32px;
+  overflow: hidden;
+}
+.progress-steps {
+  display: flex;
+  list-style: none;
+  max-width: 100%;
+}
+.progress-steps li {
+  flex: 1;
+  padding: 14px 6px 12px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.progress-steps li.active { color: var(--gold); border-bottom-color: var(--gold); }
+.progress-steps li.done  { color: rgba(255,255,255,0.65); border-bottom-color: rgba(255,255,255,0.25); }
+.progress-steps li .num {
+  display: inline-block;
+  width: 17px; height: 17px;
+  border-radius: 50%;
+  font-size: 0.62rem;
+  line-height: 17px;
+  text-align: center;
+  margin-right: 4px;
+  background: rgba(255,255,255,0.12);
+}
+.progress-steps li.active .num { background: var(--gold); color: var(--forest); }
+.progress-steps li.done   .num { background: rgba(255,255,255,0.3); color: var(--forest); }
+
+.panel {
+  background: #fff;
+  border: 1px solid #d8d6d0;
+  border-top: none;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.panel-last { border-radius: 0 0 12px 12px; }
+.panel-header {
+  background: var(--mist);
+  border-bottom: 1px solid #d8d6d0;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.panel-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+.panel-icon {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--moss);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+.panel-body { padding: 28px 32px; }
+
+.form-section { display: none; animation: fadeUp 0.35s ease; }
+.form-section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 22px;
+}
+.full { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4a4945;
+}
+.field label .req { color: var(--moss); }
+.field input, .field select, .field textarea {
+  border: 1.5px solid #d0cfc8;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--moss);
+  box-shadow: 0 0 0 3px rgba(46,102,68,0.1);
+}
+.field textarea { resize: vertical; min-height: 76px; }
+.field input.invalid { border-color: var(--error); }
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 7px 15px;
+  border: 1.5px solid #d0cfc8;
+  border-radius: 30px;
+  background: #fff;
+  transition: all 0.18s;
+}
+.radio-group input[type="radio"] { display: none; }
+.radio-group label.selected {
+  background: var(--mist);
+  border-color: var(--moss);
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.divider { border: none; border-top: 1px solid #e4e2dc; margin: 22px 0; }
+
+.sub-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 14px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid var(--mist);
+}
+
+.ref-card {
+  background: #f4f4f0;
+  border: 1px solid #d0cfc8;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.ref-card h4 {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 12px;
+}
+
+.legal-box {
+  background: #f4f4f0;
+  border: 1px solid #d0cfc8;
+  border-radius: 8px;
+  padding: 18px 22px;
+  font-size: 0.8rem;
+  line-height: 1.72;
+  color: #6b6760;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.legal-box h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem;
+  color: var(--forest);
+  margin-bottom: 8px;
+}
+.legal-box h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 12px 0 4px;
+  color: var(--ink);
+}
+.legal-box ol, .legal-box ul { padding-left: 16px; }
+.legal-box li { margin-bottom: 5px; }
+
+.sig-wrapper { position: relative; }
+.sig-clear {
+  position: absolute;
+  top: 8px; right: 10px;
+  font-size: 0.68rem;
+  color: #8a8880;
+  cursor: pointer;
+  background: #f4f4f0;
+  border: 1px solid #d0cfc8;
+  border-radius: 4px;
+  padding: 2px 8px;
+  display: none;
+  z-index: 2;
+}
+
+.accept-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--mist);
+  border: 1px solid var(--sage);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 14px;
+}
+.accept-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--moss);
+  width: 17px; height: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.accept-row label {
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--forest);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px 28px;
+  background: #fdfcf9;
+  border: 1px solid #d8d6d0;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.nav-row-success { border-radius: 0 0 12px 12px !important; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: 30px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--moss); color: #fff; border-color: var(--moss); }
+.btn-primary:hover { background: var(--forest); border-color: var(--forest); }
+.btn-secondary { background: transparent; color: var(--moss); border-color: #d0cfc8; }
+.btn-secondary:hover { border-color: var(--moss); }
+.btn-gold {
+  background: var(--gold);
+  color: var(--forest);
+  border-color: var(--gold);
+  font-size: 0.9rem;
+  padding: 13px 36px;
+}
+.btn-gold:hover { background: #b8922e; border-color: #b8922e; }
+
+.note { font-size: 0.74rem; color: #8a8880; margin-top: 4px; }
+
+/* Success */
+.success-screen {
+  text-align: center;
+  padding: 56px 40px;
+  background: #fff;
+  border: 1px solid #d8d6d0;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+}
+.success-icon {
+  width: 68px; height: 68px;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--moss);
+  font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px;
+}
+.success-screen h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+.success-screen p { color: #8a8880; font-size: 0.9rem; max-width: 380px; margin: 0 auto; line-height: 1.6; }
+.ref-number {
+  display: inline-block;
+  margin-top: 18px;
+  background: #f0e0a8;
+  color: var(--forest);
+  border: 1px solid var(--gold);
+  padding: 9px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.87rem;
+  letter-spacing: 0.07em;
+}
+
+/* ═══ FAQ STRIP ═══ */
+.faq-section {
+  background: var(--chalk);
+  padding: 80px 48px;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 44px;
+}
+.faq-item {
+  border: 1px solid var(--pebble);
+  border-radius: var(--r);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--chalk);
+  transition: box-shadow 0.2s;
+}
+.faq-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.faq-q {
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: 0.01em;
+  gap: 12px;
+}
+.faq-q .toggle {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--mist);
+  color: var(--moss);
+  font-size: 1rem;
+  font-weight: 300;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s, background 0.2s;
+}
+.faq-item.open .faq-q .toggle { transform: rotate(45deg); background: var(--moss); color: #fff; }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--stone);
+  line-height: 1.72;
+}
+.faq-a-inner { padding: 0 22px 18px; border-top: 1px solid var(--pebble); padding-top: 14px; }
+.faq-item.open .faq-a { max-height: 300px; }
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: var(--forest);
+  color: rgba(255,255,255,0.45);
+  padding: 40px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+footer .foot-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.75);
+}
+footer p { font-size: 0.72rem; font-weight: 300; letter-spacing: 0.04em; }
+
+/* ═══ UTILITY ANIMATIONS ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 60px 24px; gap: 36px; }
+  .hero-card { max-width: 480px; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .info-band { grid-template-columns: 1fr; padding: 48px 24px; }
+  .faq-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 12px 20px; }
+  .hero { padding: 50px 20px; }
+  .section { padding: 56px 20px; }
+  .trust-bar { padding: 16px 20px; gap: 20px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 10px; }
+  .step-card { border-radius: var(--r) !important; }
+  .step-connector { display: none !important; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full { grid-column: 1; }
+  .panel-body, .nav-row { padding: 18px 18px; }
+  .progress-steps li { font-size: 0.58rem; padding: 12px 3px; }
+  .progress-wrap { padding: 0 10px; }
+  .faq-section { padding: 56px 20px; }
+  footer { flex-direction: column; text-align: center; padding: 32px 20px; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TOPBAR ═══ -->
+<header class="topbar">
+  <div class="topbar-logo">
+    <div class="name">Gardenmakers</div>
+    <div class="sub">TW Transport Limited</div>
+  </div>
+  <a href="#apply" class="topbar-cta">Apply Now ↓</a>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <svg class="hero-deco" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="180" stroke="white" stroke-width="0.8"/>
+    <circle cx="200" cy="200" r="130" stroke="white" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="80"  stroke="white" stroke-width="0.4"/>
+    <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="0.4"/>
+    <line x1="20"  y1="200" x2="380" y2="200" stroke="white" stroke-width="0.4"/>
+    <line x1="73"  y1="73"  x2="327" y2="327" stroke="white" stroke-width="0.3"/>
+    <line x1="327" y1="73"  x2="73"  y2="327" stroke="white" stroke-width="0.3"/>
+    <ellipse cx="200" cy="200" rx="60" ry="180" stroke="white" stroke-width="0.4"/>
+    <ellipse cx="200" cy="200" rx="180" ry="60" stroke="white" stroke-width="0.4"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="dot"></span> Trade Credit Account</div>
+    <h1 class="hero-title">Supply on your<br><em>terms.</em></h1>
+    <p class="hero-body">Apply for a Gardenmakers trade credit account and enjoy flexible payment terms, priority order fulfilment, and dedicated account management — all in one online application.</p>
+    <a href="#apply" class="hero-btn">Start Application <span class="arrow">↓</span></a>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-card-title">Account Benefits</div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">20th</div><div class="stat-label">Monthly billing</div></div>
+      <div class="stat"><div class="stat-val">30+</div><div class="stat-label">Days credit</div></div>
+      <div class="stat"><div class="stat-val">NZ</div><div class="stat-label">Governed law</div></div>
+      <div class="stat"><div class="stat-val">Fast</div><div class="stat-label">Approval</div></div>
+    </div>
+    <hr>
+    <ul class="hero-checklist">
+      <li>Monthly invoicing &amp; statements</li>
+      <li>Dedicated account manager</li>
+      <li>Priority stock allocation</li>
+      <li>Online application — 5 minutes</li>
+      <li>NZ Privacy Act compliant</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🔒</span> Secure &amp; Encrypted</div>
+  <div class="trust-item"><span class="icon">📄</span> NZ Privacy Act 1993</div>
+  <div class="trust-item"><span class="icon">✅</span> PPSA Registered</div>
+  <div class="trust-item"><span class="icon">⚡</span> Fast Decision</div>
+  <div class="trust-item"><span class="icon">🌿</span> NZ Owned &amp; Operated</div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="section" style="background: var(--cream);">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-heading">Four steps to your<br>trade account</h2>
+    <p class="section-sub">Our online application takes around five minutes to complete. We'll review your details and confirm your account within 2–3 business days.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🏢</div>
+        <div class="step-title">Your Details</div>
+        <div class="step-desc">Entity type, contact information, postal &amp; physical addresses.</div>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">👤</div>
+        <div class="step-title">Directors</div>
+        <div class="step-desc">Names and addresses of directors, partners, or trustees.</div>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">📋</div>
+        <div class="step-title">References</div>
+        <div class="step-desc">Three trade references including contact and account details.</div>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-icon">✍️</div>
+        <div class="step-title">Sign &amp; Submit</div>
+        <div class="step-desc">Review T&amp;Cs, add your digital signature, and submit.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INFO BAND ═══ -->
+<div class="info-band">
+  <div class="info-item">
+    <h3>Payment Terms</h3>
+    <p>Payment is due by the <strong>20th of the month</strong> following delivery. Statements are issued monthly. Interest of 20% p.a. compounding monthly applies to overdue amounts.</p>
+  </div>
+  <div class="info-item">
+    <h3>What You'll Need</h3>
+    <ul>
+      <li>Legal entity name &amp; type</li>
+      <li>Director / partner details</li>
+      <li>Three trade references</li>
+      <li>Personal guarantee (if required)</li>
+      <li>Email &amp; postal address</li>
+    </ul>
+  </div>
+  <div class="info-item">
+    <h3>Your Privacy</h3>
+    <p>All information collected is used solely for credit assessment and account management purposes, in accordance with the <strong>Privacy Act 1993</strong>. We do not on-sell your data.</p>
+  </div>
+</div>
+
+<!-- ═══ FORM ═══ -->
+<section class="form-wrapper" id="apply">
+  <div class="form-intro">
+    <div class="section-label">Online Application</div>
+    <h2 class="section-heading">Apply for a Credit Account</h2>
+    <p class="section-sub">Complete all sections below. Fields marked with <span style="color:var(--gold)">*</span> are required. Your progress is saved as you go.</p>
+  </div>
+
+  <div class="form-container">
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <ul class="progress-steps" id="progressSteps">
+        <li class="active" data-step="0"><span class="num">1</span> Applicant</li>
+        <li data-step="1"><span class="num">2</span> Directors</li>
+        <li data-step="2"><span class="num">3</span> References</li>
+        <li data-step="3"><span class="num">4</span> Guarantee</li>
+        <li data-step="4"><span class="num">5</span> Sign &amp; Submit</li>
+      </ul>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="form-section active" id="step-0">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon">🏢</div>
+          <h2>Applicant Details</h2>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Entity Type <span class="req">*</span></label>
+              <div class="radio-group" id="entityTypeGroup">
+                <label><input type="radio" name="entityType" value="Company"> <span>Company</span></label>
+                <label><input type="radio" name="entityType" value="Sole Trader"> <span>Sole Trader</span></label>
+                <label><input type="radio" name="entityType" value="Trust"> <span>Trust</span></label>
+                <label><input type="radio" name="entityType" value="Other"> <span>Other</span></label>
+              </div>
+            </div>
+            <div class="field" id="otherTypeField" style="display:none">
+              <label>Please Specify</label>
+              <input type="text" id="otherTypeInput" placeholder="Describe entity type">
+            </div>
+            <div class="field">
+              <label>Name of Applicant <span class="req">*</span></label>
+              <input type="text" id="applicantName" placeholder="Full legal name">
+            </div>
+            <div class="field">
+              <label>Date of Birth <span style="font-weight:300;text-transform:none;letter-spacing:0">(if applicable)</span></label>
+              <input type="date" id="dob">
+            </div>
+            <div class="field full">
+              <label>Trading Name / Organisation Name</label>
+              <input type="text" id="tradingName" placeholder="As known to trade">
+            </div>
+            <div class="field">
+              <label>Postal Address <span class="req">*</span></label>
+              <textarea id="postalAddress" placeholder="Full postal address including postcode"></textarea>
+            </div>
+            <div class="field">
+              <label>Physical Address</label>
+              <textarea id="physicalAddress" placeholder="Full physical address including postcode"></textarea>
+            </div>
+            <div class="field">
+              <label>Phone No. <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="+64 ...">
+            </div>
+            <div class="field">
+              <label>Fax No.</label>
+              <input type="tel" id="fax" placeholder="+64 ...">
+            </div>
+            <div class="field">
+              <label>Mobile No.</label>
+              <input type="tel" id="mobile" placeholder="+64 ...">
+            </div>
+            <div class="field">
+              <label>Email Address <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="accounts@company.co.nz">
+            </div>
+            <div class="field">
+              <label>Primary Contact Name <span class="req">*</span></label>
+              <input type="text" id="primaryContact" placeholder="Full name">
+            </div>
+            <div class="field">
+              <label>Primary Contact Phone</label>
+              <input type="tel" id="primaryPhone" placeholder="+64 ...">
+            </div>
+            <div class="field">
+              <label>Customer's Accountants</label>
+              <input type="text" id="accountants" placeholder="Name / firm">
+            </div>
+            <div class="field">
+              <label>Customer's Solicitors</label>
+              <input type="text" id="solicitors" placeholder="Name / firm">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <span></span>
+        <button class="btn btn-primary" onclick="goTo(1)">Continue → Directors</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-section" id="step-1">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon">👤</div>
+          <h2>Directors / Partners / Trustees / Sole Trader</h2>
+        </div>
+        <div class="panel-body">
+          <p class="note" style="margin-bottom:16px;">If more than 2, please attach additional details at submission.</p>
+          <h3 class="sub-heading">Person 1</h3>
+          <div class="form-grid">
+            <div class="field"><label>First Name</label><input type="text" id="dir1First" placeholder="First name"></div>
+            <div class="field"><label>Last Name</label><input type="text" id="dir1Last" placeholder="Last name"></div>
+            <div class="field full"><label>Address</label><textarea id="dir1Address" placeholder="Full address"></textarea></div>
+          </div>
+          <hr class="divider">
+          <h3 class="sub-heading">Person 2 <span style="font-weight:300;font-style:italic;font-size:0.82rem">(if applicable)</span></h3>
+          <div class="form-grid">
+            <div class="field"><label>First Name</label><input type="text" id="dir2First" placeholder="First name"></div>
+            <div class="field"><label>Last Name</label><input type="text" id="dir2Last" placeholder="Last name"></div>
+            <div class="field full"><label>Address</label><textarea id="dir2Address" placeholder="Full address"></textarea></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo(0)">← Back</button>
+        <button class="btn btn-primary" onclick="goTo(2)">Continue → References</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="form-section" id="step-2">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon">📋</div>
+          <h2>Trading References</h2>
+        </div>
+        <div class="panel-body">
+          <p class="note" style="margin-bottom:16px;">Please include contact address, phone numbers, account numbers and other relevant information.</p>
+          <div class="ref-card">
+            <h4>Reference 1</h4>
+            <div class="form-grid">
+              <div class="field full"><label>Company / Contact Name</label><input type="text" id="ref1Name" placeholder="Supplier or creditor name"></div>
+              <div class="field full"><label>Address &amp; Account Number</label><textarea id="ref1Address" placeholder="Address and any account/reference number"></textarea></div>
+              <div class="field"><label>Phone</label><input type="tel" id="ref1Phone" placeholder="+64 ..."></div>
+              <div class="field"><label>Email (optional)</label><input type="email" id="ref1Email" placeholder="contact@supplier.co.nz"></div>
+            </div>
+          </div>
+          <div class="ref-card">
+            <h4>Reference 2</h4>
+            <div class="form-grid">
+              <div class="field full"><label>Company / Contact Name</label><input type="text" id="ref2Name" placeholder="Supplier or creditor name"></div>
+              <div class="field full"><label>Address &amp; Account Number</label><textarea id="ref2Address" placeholder="Address and any account/reference number"></textarea></div>
+              <div class="field"><label>Phone</label><input type="tel" id="ref2Phone" placeholder="+64 ..."></div>
+              <div class="field"><label>Email (optional)</label><input type="email" id="ref2Email" placeholder="contact@supplier.co.nz"></div>
+            </div>
+          </div>
+          <div class="ref-card">
+            <h4>Reference 3</h4>
+            <div class="form-grid">
+              <div class="field full"><label>Company / Contact Name</label><input type="text" id="ref3Name" placeholder="Supplier or creditor name"></div>
+              <div class="field full"><label>Address &amp; Account Number</label><textarea id="ref3Address" placeholder="Address and any account/reference number"></textarea></div>
+              <div class="field"><label>Phone</label><input type="tel" id="ref3Phone" placeholder="+64 ..."></div>
+              <div class="field"><label>Email (optional)</label><input type="email" id="ref3Email" placeholder="contact@supplier.co.nz"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+        <button class="btn btn-primary" onclick="goTo(3)">Continue → Guarantee</button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="form-section" id="step-3">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon">⚖️</div>
+          <h2>Personal Guarantee</h2>
+        </div>
+        <div class="panel-body">
+          <div class="legal-box">
+            <h3>Guarantee</h3>
+            <p>The guarantor(s) named hereunder acknowledges by signing below that such person(s) have read the provisions of the personal guarantee set out below and understands the nature and effect of the guarantee.</p><br>
+            <p>In consideration of Gardenmakers entering into this agreement and/or credit arrangement with the customer, the guarantor guarantees to Gardenmakers the due and punctual payment by the customer of all moneys payable under this agreement and the due and punctual performance of all obligations, duties, liabilities and undertakings of the customer under this agreement.</p><br>
+            <ol type="a">
+              <li>Although as between the guarantor and the customer the liability of the guarantor may be that of a surety only, as between the guarantor and Gardenmakers the guarantor will be deemed to be a principal debtor and not be released by any act, matter or thing the happening of which would release one liable only as a surety;</li>
+              <li>The bankruptcy or liquidation of the customer or the guarantor or the giving of time or any indulgence by Gardenmakers shall not exonerate or release the guarantor from its liability under this agreement;</li>
+              <li>This guarantee is a continuous guarantee until all of the obligations of the customer under this agreement have been fully discharged;</li>
+              <li>The guarantor agrees to indemnify Gardenmakers from and against any liability, loss or damage which Gardenmakers might incur by reason of any breach by the customer;</li>
+              <li>When two or more guarantors are parties hereto the obligations and agreements shall bind them jointly and severally.</li>
+            </ol>
+          </div>
+          <hr class="divider">
+          <h3 class="sub-heading">Guarantor 1</h3>
+          <div class="form-grid">
+            <div class="field full"><label>Guarantor Full Name</label><input type="text" id="guar1Name" placeholder="Full legal name"></div>
+            <div class="field full"><label>Address</label><textarea id="guar1Address" placeholder="Full residential address"></textarea></div>
+            <div class="field"><label>Date</label><input type="date" id="guar1Date"></div>
+            <div class="field full">
+              <label>Signature</label>
+              <div class="sig-wrapper">
+                <canvas id="sig1Canvas" width="800" height="80" style="border:1.5px solid #d0cfc8;border-radius:8px;cursor:crosshair;touch-action:none;width:100%;background:#fff;display:block;"></canvas>
+                <button type="button" class="sig-clear" id="sig1Clear" onclick="clearSig('sig1Canvas','sig1Clear')">Clear</button>
+              </div>
+              <span class="note">Draw your signature with mouse or finger</span>
+            </div>
+          </div>
+          <hr class="divider">
+          <h3 class="sub-heading">Guarantor 2 <span style="font-weight:300;font-style:italic;font-size:0.82rem">(if applicable)</span></h3>
+          <div class="form-grid">
+            <div class="field full"><label>Guarantor Full Name</label><input type="text" id="guar2Name" placeholder="Full legal name"></div>
+            <div class="field full"><label>Address</label><textarea id="guar2Address" placeholder="Full residential address"></textarea></div>
+            <div class="field"><label>Date</label><input type="date" id="guar2Date"></div>
+            <div class="field full">
+              <label>Signature</label>
+              <div class="sig-wrapper">
+                <canvas id="sig2Canvas" width="800" height="80" style="border:1.5px solid #d0cfc8;border-radius:8px;cursor:crosshair;touch-action:none;width:100%;background:#fff;display:block;"></canvas>
+                <button type="button" class="sig-clear" id="sig2Clear" onclick="clearSig('sig2Canvas','sig2Clear')">Clear</button>
+              </div>
+              <span class="note">Draw your signature with mouse or finger</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+        <button class="btn btn-primary" onclick="goTo(4)">Continue → Sign &amp; Submit</button>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="form-section" id="step-4">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-icon">✍️</div>
+          <h2>Application &amp; Authorisation</h2>
+        </div>
+        <div class="panel-body">
+          <p style="font-size:0.88rem;line-height:1.65;margin-bottom:20px;color:#6b6760;">I/we apply to open a credit account with Gardenmakers and agree to comply with the Terms and Conditions of Supply below, and verify that all application details are correct.</p>
+          <h3 class="sub-heading">Signatory 1</h3>
+          <div class="form-grid">
+            <div class="field"><label>Full Name <span class="req">*</span></label><input type="text" id="app1Name" placeholder="Full legal name"></div>
+            <div class="field"><label>Position / Title</label><input type="text" id="app1Title" placeholder="e.g. Director, Owner"></div>
+            <div class="field"><label>Date <span class="req">*</span></label><input type="date" id="app1Date"></div>
+            <div class="field full">
+              <label>Signature <span class="req">*</span></label>
+              <div class="sig-wrapper">
+                <canvas id="sig3Canvas" width="800" height="80" style="border:1.5px solid #d0cfc8;border-radius:8px;cursor:crosshair;touch-action:none;width:100%;background:#fff;display:block;"></canvas>
+                <button type="button" class="sig-clear" id="sig3Clear" onclick="clearSig('sig3Canvas','sig3Clear')">Clear</button>
+              </div>
+              <span class="note">Draw your signature</span>
+            </div>
+          </div>
+          <hr class="divider">
+          <h3 class="sub-heading">Signatory 2 <span style="font-weight:300;font-style:italic;font-size:0.82rem">(if applicable)</span></h3>
+          <div class="form-grid">
+            <div class="field"><label>Full Name</label><input type="text" id="app2Name" placeholder="Full legal name"></div>
+            <div class="field"><label>Position / Title</label><input type="text" id="app2Title" placeholder="e.g. Director, Partner"></div>
+            <div class="field"><label>Date</label><input type="date" id="app2Date"></div>
+            <div class="field full">
+              <label>Signature</label>
+              <div class="sig-wrapper">
+                <canvas id="sig4Canvas" width="800" height="80" style="border:1.5px solid #d0cfc8;border-radius:8px;cursor:crosshair;touch-action:none;width:100%;background:#fff;display:block;"></canvas>
+                <button type="button" class="sig-clear" id="sig4Clear" onclick="clearSig('sig4Canvas','sig4Clear')">Clear</button>
+              </div>
+              <span class="note">Draw your signature</span>
+            </div>
+          </div>
+          <hr class="divider">
+          <h3 class="sub-heading">Terms &amp; Conditions of Supply</h3>
+          <div class="legal-box">
+            <p>Any instructions received by Gardenmakers, a division of TW Transport Limited ("Gardenmakers"), from the Customer for the supply of goods or services shall constitute acceptance of the terms and conditions contained herein.</p>
+            <h4>1. Collection and Use of Information</h4>
+            <p>The customer authorises Gardenmakers to collect, retain and use any information about the customer for the purpose of assessing the customer's credit worthiness, or for enforcing any rights under this contract, in accordance with the Privacy Act 1993.</p>
+            <h4>2. Price</h4>
+            <p>Where no price is stated the goods or services shall be deemed to be sold at the current amount as sold by Gardenmakers at the time of the contract. The price may be increased by any reasonable increase in the cost of supply beyond Gardenmakers' control.</p>
+            <h4>3. Payment</h4>
+            <p>Payment is due by the 20th of the month following delivery. Gardenmakers may impose and alter a credit limit without notice. Interest may be charged at 20% p.a. compounding monthly on overdue amounts. Any enforcement costs shall be paid by the customer.</p>
+            <h4>4. Risk</h4>
+            <p>The goods remain at Gardenmakers' risk until delivery to the customer, at which time the goods are at the customer's risk whether delivery has been made or not.</p>
+            <h4>5. Agency</h4>
+            <p>The customer authorises Gardenmakers to contract either as principal or agent for the provision of goods or services.</p>
+            <h4>6. Title</h4>
+            <p>Title in the goods passes to the customer only when the customer has made payment for all goods supplied by Gardenmakers. Until payment in full, the customer holds goods as bailee for Gardenmakers.</p>
+            <h4>9. Default</h4>
+            <p>The security interest becomes enforceable upon failure to pay on the due date; insolvency; disposing of goods prior to full payment; or significant deterioration in the customer's trading position.</p>
+            <h4>10. Liability</h4>
+            <p>Except as otherwise provided by statute, Gardenmakers shall not be liable for any loss or damage of any kind, including consequential or financial loss.</p>
+            <h4>11. Warranty</h4>
+            <p>The Consumer Guarantees Act 1993 guarantees are excluded where the customer acquires goods for business purposes. The only guarantees applying are those confirmed by Gardenmakers in writing.</p>
+            <h4>12. Cancellation</h4>
+            <p>Gardenmakers may suspend or cancel any contract if the customer fails to pay amounts owing or commits an act of bankruptcy.</p>
+            <h4>15. Miscellaneous</h4>
+            <p>The law of New Zealand applies. Any dispute is to be dealt with under the Arbitration Act 1996. The customer shall not assign rights or obligations without Gardenmakers' written consent.</p>
+          </div>
+          <div class="accept-row">
+            <input type="checkbox" id="acceptTCs">
+            <label for="acceptTCs">
+              I/we confirm I/we have read and agree to the <strong>Terms &amp; Conditions of Supply</strong> and <strong>Personal Guarantee</strong> provisions above. I/we verify that all application details are correct and complete.
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
+        <button class="btn btn-gold" onclick="submitForm()">Submit Application ✓</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="form-section" id="step-success">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <h2>Application Received</h2>
+        <p>Thank you for your Gardenmakers credit application. Our accounts team will review your submission and be in touch within 2–3 business days.</p>
+        <div class="ref-number" id="refNumber"></div>
+        <br><br>
+        <p style="font-size:0.76rem;color:#8a8880;">Please retain your reference number for any correspondence.</p>
+      </div>
+    </div>
+
+  </div><!-- /form-container -->
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="faq-section">
+  <div style="max-width:900px;margin:0 auto;">
+    <div class="section-label">Frequently Asked Questions</div>
+    <h2 class="section-heading">Common questions</h2>
+
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">Who can apply for a credit account? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Any registered business entity operating in New Zealand — including companies, sole traders, trusts, and partnerships — may apply for a Gardenmakers credit account.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does approval take? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Most applications are reviewed within 2–3 business days, subject to trade reference verification. You will be notified by email once a decision has been made.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is a personal guarantee? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">A personal guarantee means the guarantor agrees to personally be liable for the customer's debt to Gardenmakers if the customer fails to pay. It is a continuous guarantee until all obligations are fully discharged.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">When is payment due? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Payment for goods and services is due by the 20th of the month following the date of delivery. Interest of 20% per annum compounding monthly applies to overdue balances.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can Gardenmakers change my credit limit? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Gardenmakers may impose or alter your credit limit at any time without prior notice. If your credit limit is exceeded, Gardenmakers may refuse to supply goods or services until the balance is reduced.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is my information kept private? <span class="toggle">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">All information collected is used solely to assess your credit application and manage your account, in accordance with the New Zealand Privacy Act 1993. Your details are not sold to third parties.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-brand">Gardenmakers — TW Transport Limited</div>
+  <p>© 2025 TW Transport Limited. All rights reserved. NZ Registered Company. Credit subject to approval.</p>
+</footer>
+
+<script>
+// ─── Step nav ───
+let currentStep = 0;
+
+function goTo(step) {
+  const cur = document.getElementById('step-' + currentStep);
+  if (cur) cur.classList.remove('active');
+
+  const steps = document.querySelectorAll('#progressSteps li');
+  steps.forEach((el, i) => {
+    el.classList.remove('active', 'done');
+    if (i < step) el.classList.add('done');
+    if (i === step) el.classList.add('active');
+  });
+  currentStep = step;
+  const next = document.getElementById('step-' + step);
+  if (next) {
+    next.classList.add('active');
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// ─── Entity type pills ───
+document.querySelectorAll('#entityTypeGroup label').forEach(lbl => {
+  lbl.addEventListener('click', function() {
+    document.querySelectorAll('#entityTypeGroup label').forEach(l => l.classList.remove('selected'));
+    this.classList.add('selected');
+    const val = this.querySelector('input').value;
+    document.getElementById('otherTypeField').style.display = val === 'Other' ? 'block' : 'none';
+  });
+});
+
+// ─── Sig pads ───
+['sig1Canvas','sig2Canvas','sig3Canvas','sig4Canvas'].forEach(initSig);
+
+function initSig(id) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let drawing = false, lastX = 0, lastY = 0;
+
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    const sx = canvas.width / r.width, sy = canvas.height / r.height;
+    if (e.touches) return [(e.touches[0].clientX - r.left) * sx, (e.touches[0].clientY - r.top) * sy];
+    return [(e.clientX - r.left) * sx, (e.clientY - r.top) * sy];
+  }
+  function start(e) {
+    e.preventDefault(); drawing = true;
+    [lastX, lastY] = pos(e);
+    ctx.beginPath(); ctx.arc(lastX, lastY, 1.2, 0, Math.PI*2);
+    ctx.fillStyle = '#152a1e'; ctx.fill();
+    const btn = document.getElementById(id.replace('Canvas','Clear'));
+    if (btn) btn.style.display = 'block';
+  }
+  function draw(e) {
+    if (!drawing) return; e.preventDefault();
+    const [x, y] = pos(e);
+    ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(x, y);
+    ctx.strokeStyle = '#152a1e'; ctx.lineWidth = 2;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+    [lastX, lastY] = [x, y];
+  }
+  function stop() { drawing = false; }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', stop);
+  canvas.addEventListener('mouseleave', stop);
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', draw, { passive: false });
+  canvas.addEventListener('touchend', stop);
+}
+
+function clearSig(cid, bid) {
+  const c = document.getElementById(cid);
+  c.getContext('2d').clearRect(0, 0, c.width, c.height);
+  document.getElementById(bid).style.display = 'none';
+}
+
+// ─── Submit ───
+function submitForm() {
+  const name    = document.getElementById('applicantName').value.trim();
+  const email   = document.getElementById('email').value.trim();
+  const phone   = document.getElementById('phone').value.trim();
+  const postal  = document.getElementById('postalAddress').value.trim();
+  const primary = document.getElementById('primaryContact').value.trim();
+  const app1n   = document.getElementById('app1Name').value.trim();
+  const app1d   = document.getElementById('app1Date').value;
+  const tcs     = document.getElementById('acceptTCs').checked;
+
+  if (!name)   { alert('Please enter the Applicant Name (Step 1).'); goTo(0); return; }
+  if (!email)  { alert('Please enter an Email Address (Step 1).'); goTo(0); return; }
+  if (!phone)  { alert('Please enter a Phone Number (Step 1).'); goTo(0); return; }
+  if (!postal) { alert('Please enter a Postal Address (Step 1).'); goTo(0); return; }
+  if (!primary){ alert('Please enter a Primary Contact Name (Step 1).'); goTo(0); return; }
+  if (!app1n)  { alert('Please enter Signatory 1 Name (Step 5).'); return; }
+  if (!app1d)  { alert('Please enter the Date for Signatory 1 (Step 5).'); return; }
+  if (!tcs)    { alert('Please accept the Terms & Conditions before submitting.'); return; }
+
+  const ref = 'GM-' + Date.now().toString(36).toUpperCase().slice(-6);
+  document.getElementById('refNumber').textContent = 'Reference: ' + ref;
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#progressSteps li').forEach(l => l.classList.add('done'));
+  document.getElementById('step-success').classList.add('active');
+  document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─── FAQ accordion ───
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
